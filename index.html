@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUARO Studio — Visual Design & Illustration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0c0c0a;
+    --paper: #f0ede8;
+    --mid: #888880;
+    --mono: 'Space Mono', monospace;
+    --serif: 'EB Garamond', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--serif);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+    cursor: crosshair;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    mix-blend-mode: normal;
+  }
+
+  .nav-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    filter: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 0.4; }
+
+  /* ── SECTIONS ── */
+  .block-light { background: var(--paper); color: var(--ink); }
+  .block-dark  { background: var(--ink);   color: var(--paper); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 80px;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: 4rem 3rem 0;
+    gap: 2rem;
+  }
+
+  .hero-headline {
+    font-family: var(--mono);
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    mix-blend-mode: multiply;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 0.85em;
+    display: block;
+  }
+
+  .hero-right {
+    padding-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 380px;
+  }
+
+  .hero-tagline {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    opacity: 0.75;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hero-illustration {
+    width: 100%;
+    padding: 2rem 3rem 0;
+    border-top: 1px solid var(--ink);
+    margin-top: 2rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid var(--paper);
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 0 3rem;
+    opacity: 0.7;
+  }
+
+  .marquee-inner span.dot {
+    opacity: 1;
+    padding: 0;
+    letter-spacing: 0;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-text h2 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    opacity: 0.45;
+  }
+
+  .about-text p {
+    font-size: 1.25rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .about-text p strong {
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 7rem 3rem;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--paper);
+    padding-bottom: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .services-header h2 {
+    font-family: var(--mono);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .services-header span {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    opacity: 0.45;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .service-item {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(240,237,232,0.15);
+    position: relative;
+  }
+
+  .service-item:last-child { border-right: none; }
+
+  .service-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    opacity: 0.3;
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .service-item h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .service-item p {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.8;
+    opacity: 0.6;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PORTFOLIO ── */
+  #portfolio {
+    padding: 7rem 3rem;
+  }
+
+  .portfolio-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+  }
+
+  .portfolio-header h2 {
+    font-family: var(--mono);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .portfolio-header p {
+    font-style: italic;
+    font-size: 1.05rem;
+    opacity: 0.65;
+    line-height: 1.6;
+    padding-bottom: 0.2rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5px;
+    background: var(--ink);
+  }
+
+  .portfolio-item {
+    background: var(--paper);
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .portfolio-item.wide {
+    grid-column: span 2;
+    aspect-ratio: 8/5;
+  }
+
+  .portfolio-item svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .portfolio-item:hover svg { transform: scale(1.03); }
+
+  .portfolio-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(12,12,10,0.85));
+    color: var(--paper);
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+  }
+
+  .portfolio-item:hover .portfolio-caption { transform: translateY(0); }
+
+  .portfolio-caption h4 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+
+  .portfolio-caption p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy {
+    padding: 7rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .philosophy-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .philosophy-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.4;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+  }
+
+  blockquote {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-style: italic;
+    line-height: 1.45;
+    border-left: 3px solid var(--paper);
+    padding-left: 3rem;
+  }
+
+  blockquote footer {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.45;
+    margin-top: 2rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-text h2 {
+    font-family: var(--mono);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-text h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.8em;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--paper);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    border-bottom: 1px solid rgba(240,237,232,0.15);
+    padding-bottom: 1rem;
+  }
+
+  .contact-link:hover { opacity: 1; }
+
+  .contact-link span.label {
+    opacity: 0.4;
+    font-size: 0.65rem;
+    min-width: 80px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--paper);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer img {
+    height: 36px;
+    filter: invert(1);
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    opacity: 0.35;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .philosophy-inner { grid-template-columns: 1fr; }
+    .philosophy-label { writing-mode: initial; transform: none; }
+    .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item.wide { grid-column: span 1; aspect-ratio: 4/5; }
+    .portfolio-header { grid-template-columns: 1fr; }
+    nav, #about, #services, #portfolio, #philosophy, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiq9/fWen25uL67gtYQcGSaQIo/EkCo9M1TTdTjMum6haXqDq1vMsgH4qTQBcooyPWigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKw/H/iaw8G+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" alt="DUARO Studio">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Servizi</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="block-light">
+  <div class="hero-inner">
+    <h1 class="hero-headline reveal">
+      Visual<br>
+      <em>Design &</em><br>
+      Illus<br>tration
+    </h1>
+    <div class="hero-right reveal" style="transition-delay:0.15s">
+      <p class="hero-tagline">
+        Studio di design editoriale e illustrazione d'autore.<br>
+        Ogni segno racconta una storia.
+      </p>
+      <a href="#portfolio" class="hero-cta">Esplora il portfolio →</a>
+    </div>
+  </div>
+
+  <!-- Hero Illustration -->
+  <div class="hero-illustration">
+    <svg viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" style="display:block">
+      <!-- Engraving-style panoramic band -->
+      <!-- Moon -->
+      <circle cx="200" cy="110" r="65" fill="none" stroke="#0c0c0a" stroke-width="1.2"/>
+      <circle cx="200" cy="110" r="62" fill="none" stroke="#0c0c0a" stroke-width="0.4"/>
+      <!-- Moon hatching -->
+      <g stroke="#0c0c0a" stroke-width="0.5" opacity="0.25">
+        <line x1="155" y1="75" x2="245" y2="75"/><line x1="148" y1="82" x2="252" y2="82"/>
+        <line x1="143" y1="90" x2="257" y2="90"/><line x1="140" y1="98" x2="260" y2="98"/>
+        <line x1="138" y1="106" x2="262" y2="106"/><line x1="138" y1="114" x2="262" y2="114"/>
+        <line x1="140" y1="122" x2="260" y2="122"/><line x1="143" y1="130" x2="257" y2="130"/>
+        <line x1="148" y1="138" x2="252" y2="138"/><line x1="155" y1="146" x2="245" y2="146"/>
+      </g>
+      <!-- Telephone poles -->
+      <line x1="80" y1="20" x2="80" y2="200" stroke="#0c0c0a" stroke-width="2.5"/>
+      <line x1="60" y1="55" x2="100" y2="55" stroke="#0c0c0a" stroke-width="2"/>
+      <line x1="65" y1="70" x2="95" y2="70" stroke="#0c0c0a" stroke-width="1.5"/>
+      <line x1="320" y1="30" x2="320" y2="200" stroke="#0c0c0a" stroke-width="2"/>
+      <line x1="300" y1="65" x2="340" y2="65" stroke="#0c0c0a" stroke-width="1.8"/>
+      <!-- Wires -->
+      <path d="M80,55 Q200,72 320,65" fill="none" stroke="#0c0c0a" stroke-width="0.8"/>
+      <path d="M80,62 Q200,80 320,72" fill="none" stroke="#0c0c0a" stroke-width="0.6"/>
+      <path d="M80,70 Q200,90 320,80" fill="none" stroke="#0c0c0a" stroke-width="0.5"/>
+      <path d="M80,55 Q0,50 -10,48" fill="none" stroke="#0c0c0a" stroke-width="0.7"/>
+
+      <!-- House silhouette -->
+      <polygon points="380,200 380,120 420,90 460,120 460,200" fill="#0c0c0a"/>
+      <polygon points="370,130 470,130 460,120 420,90 380,120" fill="#0c0c0a"/>
+      <rect x="395" y="155" width="16" height="20" fill="#f0ede8" opacity="0.9"/>
+      <rect x="430" y="155" width="16" height="20" fill="#f0ede8" opacity="0.9"/>
+      <rect x="412" y="155" width="2" height="20" fill="#0c0c0a"/>
+      <rect x="395" y="164" width="52" height="1.5" fill="#0c0c0a"/>
+
+      <!-- Bird on wire -->
+      <ellipse cx="150" cy="54" rx="8" ry="5" fill="#0c0c0a"/>
+      <circle cx="156" cy="51" r="4" fill="#0c0c0a"/>
+      <line x1="148" y1="59" x2="145" y2="66" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="152" y1="59" x2="155" y2="66" stroke="#0c0c0a" stroke-width="1"/>
+
+      <!-- Stars -->
+      <text x="500" y="50" font-size="12" fill="#0c0c0a" opacity="0.4" font-family="serif">✦</text>
+      <text x="580" y="30" font-size="8" fill="#0c0c0a" opacity="0.3" font-family="serif">✦</text>
+      <text x="650" y="65" font-size="6" fill="#0c0c0a" opacity="0.25" font-family="serif">✦</text>
+
+      <!-- Right side: figure profile (engraving style) -->
+      <g transform="translate(750,0)" stroke="#0c0c0a" fill="none">
+        <!-- Head outline engraving style -->
+        <path d="M120,180 Q90,150 85,120 Q80,90 95,70 Q110,50 130,48 Q150,46 165,58 Q180,70 182,95 Q184,120 170,145 Q160,165 150,180Z" stroke-width="1.2"/>
+        <!-- Crosshatch on face -->
+        <g stroke-width="0.4" opacity="0.35">
+          <line x1="95" y1="80" x2="175" y2="80"/><line x1="93" y1="88" x2="177" y2="88"/>
+          <line x1="90" y1="96" x2="180" y2="96"/><line x1="88" y1="104" x2="182" y2="104"/>
+          <line x1="87" y1="112" x2="182" y2="112"/><line x1="87" y1="120" x2="181" y2="120"/>
+          <line x1="88" y1="128" x2="180" y2="128"/><line x1="90" y1="136" x2="178" y2="136"/>
+          <line x1="93" y1="145" x2="174" y2="145"/><line x1="98" y1="154" x2="168" y2="154"/>
+          <line x1="105" y1="162" x2="160" y2="162"/><line x1="113" y1="170" x2="153" y2="170"/>
+        </g>
+        <!-- Eye -->
+        <ellipse cx="118" cy="100" rx="8" ry="5" stroke-width="1.2"/>
+        <circle cx="118" cy="100" r="2.5" fill="#0c0c0a"/>
+        <!-- Nose -->
+        <path d="M130,108 Q132,120 128,128 Q125,132 130,134" stroke-width="1"/>
+        <!-- Lips -->
+        <path d="M115,148 Q130,143 145,148" stroke-width="1"/>
+        <path d="M118,148 Q130,155 142,148" stroke-width="0.8"/>
+        <!-- Leaves around -->
+        <path d="M70,80 Q55,65 45,50 Q50,65 65,72Z" fill="#0c0c0a" opacity="0.7" stroke="none"/>
+        <path d="M65,100 Q45,90 30,78 Q42,93 58,98Z" fill="#0c0c0a" opacity="0.6" stroke="none"/>
+        <path d="M68,120 Q50,115 35,108 Q48,120 62,122Z" fill="#0c0c0a" opacity="0.55" stroke="none"/>
+        <path d="M185,75 Q205,62 220,52 Q210,67 195,73Z" fill="#0c0c0a" opacity="0.7" stroke="none"/>
+        <path d="M182,100 Q205,92 222,85 Q208,99 190,102Z" fill="#0c0c0a" opacity="0.6" stroke="none"/>
+        <path d="M175,130 Q198,128 215,120 Q202,133 183,133Z" fill="#0c0c0a" opacity="0.55" stroke="none"/>
+      </g>
+
+      <!-- Horizontal divider line with text -->
+      <line x1="500" y1="200" x2="1200" y2="200" stroke="#0c0c0a" stroke-width="0.5" opacity="0.2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Wine Label Design</span><span class="dot"> · </span>
+    <span>Brand Identity</span><span class="dot"> · </span>
+    <span>Editorial Illustration</span><span class="dot"> · </span>
+    <span>Art Direction</span><span class="dot"> · </span>
+    <span>Packaging Design</span><span class="dot"> · </span>
+    <span>Visual Storytelling</span><span class="dot"> · </span>
+    <span>Wine Label Design</span><span class="dot"> · </span>
+    <span>Brand Identity</span><span class="dot"> · </span>
+    <span>Editorial Illustration</span><span class="dot"> · </span>
+    <span>Art Direction</span><span class="dot"> · </span>
+    <span>Packaging Design</span><span class="dot"> · </span>
+    <span>Visual Storytelling</span><span class="dot"> · </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="block-light reveal">
+  <div class="about-visual">
+    <svg viewBox="0 0 480 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px">
+      <!-- Large circular composition -->
+      <circle cx="240" cy="260" r="180" fill="none" stroke="#0c0c0a" stroke-width="1.5"/>
+      <circle cx="240" cy="260" r="175" fill="none" stroke="#0c0c0a" stroke-width="0.4"/>
+
+      <!-- Orange-like sun (filled dark for mono) -->
+      <circle cx="240" cy="200" r="80" fill="#0c0c0a" opacity="0.08"/>
+      <circle cx="240" cy="200" r="78" fill="none" stroke="#0c0c0a" stroke-width="1"/>
+
+      <!-- Large rabbit (engraving linework) -->
+      <g stroke="#0c0c0a" fill="none" stroke-width="1.2">
+        <ellipse cx="210" cy="195" rx="55" ry="45" />
+        <path d="M195,155 Q190,115 185,95" stroke-width="1.8"/>
+        <path d="M225,152 Q228,112 232,92"/>
+        <!-- Face details -->
+        <ellipse cx="200" cy="188" rx="4" ry="3"/>
+        <circle cx="200" cy="188" r="1.5" fill="#0c0c0a"/>
+        <path d="M205,198 Q210,204 215,198"/>
+        <!-- Crosshatch body -->
+        <g stroke-width="0.4" opacity="0.4">
+          <line x1="165" y1="180" x2="255" y2="180"/>
+          <line x1="160" y1="188" x2="260" y2="188"/>
+          <line x1="157" y1="196" x2="263" y2="196"/>
+          <line x1="156" y1="204" x2="264" y2="204"/>
+          <line x1="157" y1="212" x2="263" y2="212"/>
+          <line x1="160" y1="220" x2="260" y2="220"/>
+          <line x1="165" y1="228" x2="255" y2="228"/>
+        </g>
+      </g>
+
+      <!-- Small animal (opposite side) -->
+      <g stroke="#0c0c0a" fill="none" stroke-width="1" transform="translate(260,230)">
+        <ellipse cx="40" cy="30" rx="28" ry="22"/>
+        <circle cx="55" cy="18" r="12"/>
+        <ellipse cx="58" cy="16" rx="2.5" ry="2"/>
+        <circle cx="58" cy="16" r="1" fill="#0c0c0a"/>
+        <path d="M30,52 Q25,65 20,70"/>
+        <path d="M48,52 Q50,65 52,70"/>
+        <g stroke-width="0.3" opacity="0.35">
+          <line x1="15" y1="22" x2="65" y2="22"/>
+          <line x1="13" y1="28" x2="67" y2="28"/>
+          <line x1="13" y1="34" x2="67" y2="34"/>
+          <line x1="14" y1="40" x2="66" y2="40"/>
+          <line x1="16" y1="46" x2="64" y2="46"/>
+        </g>
+      </g>
+
+      <!-- Crow silhouette -->
+      <g fill="#0c0c0a" transform="translate(195,285)">
+        <ellipse cx="15" cy="8" rx="12" ry="6"/>
+        <circle cx="24" cy="5" r="5"/>
+        <polygon points="29,5 36,3 29,7"/>
+        <line x1="12" y1="14" x2="10" y2="22" stroke="#0c0c0a" stroke-width="1.2"/>
+        <line x1="18" y1="14" x2="20" y2="22" stroke="#0c0c0a" stroke-width="1.2"/>
+      </g>
+
+      <!-- Architectural element -->
+      <g stroke="#0c0c0a" stroke-width="0.8" fill="none">
+        <line x1="220" y1="300" x2="220" y2="420"/>
+        <line x1="260" y1="300" x2="260" y2="420"/>
+        <line x1="200" y1="330" x2="280" y2="330"/>
+        <line x1="205" y1="350" x2="275" y2="350"/>
+        <line x1="210" y1="370" x2="270" y2="370"/>
+        <line x1="215" y1="390" x2="265" y2="390"/>
+      </g>
+
+      <!-- Decorative frame marks -->
+      <line x1="60" y1="20" x2="100" y2="20" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="60" y1="20" x2="60" y2="60" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="380" y1="20" x2="420" y2="20" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="420" y1="20" x2="420" y2="60" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="60" y1="500" x2="100" y2="500" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="60" y1="460" x2="60" y2="500" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="380" y1="500" x2="420" y2="500" stroke="#0c0c0a" stroke-width="1"/>
+      <line x1="420" y1="460" x2="420" y2="500" stroke="#0c0c0a" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="about-text">
+    <h2>— Chi siamo</h2>
+    <p>
+      <strong>DUARO Studio</strong> è uno studio indipendente di design editoriale e illustrazione d'autore, fondato da Giovanni a Roma.
+    </p>
+    <p>
+      Lavoriamo al confine tra segno manuale e composizione grafica. Il nostro approccio nasce dall'illustrazione, dalla stampa d'incisione, dalla tipografia che respira insieme all'immagine.
+    </p>
+    <p>
+      Progettiamo identità visive per cantine, editori, brand artigianali. Non offriamo "abiti di lusso preconfezionati", ma <strong>ritratti d'autore</strong> capaci di raccontare l'essenza di ogni progetto.
+    </p>
+    <a href="#contact" class="hero-cta" style="margin-top:1rem">Parliamoci →</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="block-dark reveal">
+  <div class="services-header">
+    <h2>Servizi</h2>
+    <span>Studio · Roma · dal 2020</span>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <span class="service-num">01 —</span>
+      <h3>Wine Label & Packaging</h3>
+      <p>Etichette e packaging per cantine indipendenti, vini naturali e produttori artigianali. Illustrazione d'autore come alternativa all'omologazione del "luxury standard".</p>
+    </div>
+    <div class="service-item">
+      <span class="service-num">02 —</span>
+      <h3>Brand Identity</h3>
+      <p>Sistemi di identità visiva coerenti e narrativi. Logo, palette, tipografia e regole d'uso per brand che vogliono distinguersi con autenticità.</p>
+    </div>
+    <div class="service-item">
+      <span class="service-num">03 —</span>
+      <h3>Editorial Illustration</h3>
+      <p>Illustrazioni originali per editoria, comunicazione e campagne. Stile crosshatch, incisione, linework ad alto contrasto — monocromatico o a colori limitati.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="block-light reveal">
+  <div class="portfolio-header">
+    <h2>Portfolio</h2>
+    <p>Selezione di progetti recenti. Ogni lavoro nasce da un brief specifico e da una visione condivisa con il cliente.</p>
+  </div>
+
+  <div class="portfolio-grid">
+    <!-- Item 1: wide -->
+    <div class="portfolio-item wide">
+      <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="800" height="500" fill="#0c0c0a"/>
+        <!-- Orange circle (dark in mono) -->
+        <circle cx="400" cy="220" r="180" fill="#1a1a18"/>
+        <circle cx="400" cy="220" r="178" fill="none" stroke="#f0ede8" stroke-width="0.5" opacity="0.3"/>
+        <!-- Large rabbit -->
+        <ellipse cx="360" cy="210" rx="80" ry="65" fill="none" stroke="#f0ede8" stroke-width="1.2"/>
+        <path d="M340,150 Q335,105 330,82" stroke="#f0ede8" stroke-width="2" fill="none"/>
+        <path d="M380,148 Q385,103 390,80" stroke="#f0ede8" stroke-width="2" fill="none"/>
+        <!-- Crosshatch -->
+        <g stroke="#f0ede8" stroke-width="0.4" opacity="0.3">
+          <line x1="288" y1="174" x2="432" y2="174"/><line x1="283" y1="184" x2="437" y2="184"/>
+          <line x1="280" y1="194" x2="440" y2="194"/><line x1="279" y1="204" x2="441" y2="204"/>
+          <line x1="280" y1="214" x2="440" y2="214"/><line x1="283" y1="224" x2="437" y2="224"/>
+          <line x1="288" y1="234" x2="432" y2="234"/><line x1="296" y1="244" x2="424" y2="244"/>
+          <line x1="308" y1="254" x2="412" y2="254"/>
+        </g>
+        <!-- Eye -->
+        <ellipse cx="345" cy="200" rx="6" ry="4" stroke="#f0ede8" stroke-width="1" fill="none"/>
+        <circle cx="345" cy="200" r="2" fill="#f0ede8"/>
+        <!-- Small figure silhouette left -->
+        <path d="M220,280 Q215,250 210,220 Q220,195 235,210 Q240,230 235,260 Q230,275 220,280Z" fill="#f0ede8" opacity="0.4"/>
+        <!-- Crow -->
+        <ellipse cx="395" cy="305" rx="18" ry="10" fill="#f0ede8" opacity="0.8"/>
+        <circle cx="410" cy="298" r="8" fill="#f0ede8" opacity="0.8"/>
+        <polygon points="418,298 428,295 418,302" fill="#f0ede8"/>
+        <!-- Circuit lines -->
+        <g stroke="#f0ede8" stroke-width="0.8" fill="none" opacity="0.35">
+          <line x1="395" y1="315" x2="395" y2="380"/>
+          <line x1="395" y1="340" x2="360" y2="340"/><line x1="360" y1="340" x2="360" y2="380"/>
+          <line x1="395" y1="360" x2="430" y2="360"/><line x1="430" y1="360" x2="430" y2="400"/>
+          <line x1="395" y1="380" x2="340" y2="380"/><line x1="340" y1="380" x2="340" y2="420"/>
+          <line x1="395" y1="380" x2="450" y2="380"/>
+        </g>
+        <!-- Label text placeholder -->
+        <text x="570" y="180" font-family="'Space Mono',monospace" font-size="28" fill="#f0ede8" font-weight="700" opacity="0.9">VIGNETO</text>
+        <text x="570" y="215" font-family="'Space Mono',monospace" font-size="14" fill="#f0ede8" opacity="0.5">EST. 2019</text>
+        <text x="570" y="260" font-family="Georgia,serif" font-size="13" fill="#f0ede8" opacity="0.45" font-style="italic">Pinot Noir · Langhe DOC</text>
+        <line x1="565" y1="230" x2="760" y2="230" stroke="#f0ede8" stroke-width="0.5" opacity="0.2"/>
+      </svg>
+      <div class="portfolio-caption">
+        <h4>Wine Label — Vigneto Selvatico</h4>
+        <p>Etichetta con illustrazione d'autore, stile incisione</p>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="portfolio-item">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="500" fill="#f0ede8"/>
+        <!-- Woodcut/engraving style face with leaves -->
+        <path d="M200,400 Q160,360 150,310 Q140,260 155,220 Q170,180 200,170 Q230,160 255,175 Q280,190 285,230 Q290,270 275,310 Q260,355 200,400Z"
+              fill="none" stroke="#0c0c0a" stroke-width="1.5"/>
+        <!-- Dense crosshatch -->
+        <g stroke="#0c0c0a" stroke-width="0.5" opacity="0.5">
+          <line x1="155" y1="220" x2="285" y2="220"/><line x1="152" y1="228" x2="287" y2="228"/>
+          <line x1="150" y1="236" x2="289" y2="236"/><line x1="149" y1="244" x2="290" y2="244"/>
+          <line x1="149" y1="252" x2="290" y2="252"/><line x1="150" y1="260" x2="289" y2="260"/>
+          <line x1="151" y1="268" x2="288" y2="268"/><line x1="153" y1="276" x2="286" y2="276"/>
+          <line x1="155" y1="284" x2="284" y2="284"/><line x1="158" y1="292" x2="281" y2="292"/>
+          <line x1="162" y1="300" x2="277" y2="300"/><line x1="166" y1="308" x2="273" y2="308"/>
+          <line x1="172" y1="316" x2="267" y2="316"/><line x1="178" y1="324" x2="261" y2="324"/>
+          <line x1="186" y1="332" x2="253" y2="332"/><line x1="194" y1="340" x2="245" y2="340"/>
+        </g>
+        <!-- Diagonal cross-hatch -->
+        <g stroke="#0c0c0a" stroke-width="0.3" opacity="0.2">
+          <line x1="155" y1="180" x2="245" y2="390"/><line x1="165" y1="178" x2="285" y2="360"/>
+          <line x1="180" y1="175" x2="288" y2="330"/><line x1="195" y1="172" x2="288" y2="300"/>
+          <line x1="210" y1="170" x2="287" y2="280"/><line x1="280" y1="180" x2="155" y2="380"/>
+        </g>
+        <!-- Ginkgo leaves -->
+        <g fill="#0c0c0a">
+          <path d="M100,200 Q80,180 70,160 Q78,178 95,185Z" opacity="0.8"/>
+          <path d="M95,225 Q72,210 60,192 Q73,208 90,215Z" opacity="0.75"/>
+          <path d="M93,252 Q68,242 55,228 Q70,244 87,250Z" opacity="0.7"/>
+          <path d="M96,278 Q72,272 60,260 Q74,274 90,278Z" opacity="0.65"/>
+          <path d="M103,304 Q80,300 68,290 Q82,302 98,306Z" opacity="0.6"/>
+          <path d="M305,195 Q325,175 335,155 Q327,173 310,182Z" opacity="0.8"/>
+          <path d="M308,222 Q330,208 342,190 Q330,206 313,213Z" opacity="0.75"/>
+          <path d="M306,250 Q330,240 343,226 Q330,242 311,248Z" opacity="0.7"/>
+          <path d="M302,278 Q327,270 338,258 Q326,272 307,276Z" opacity="0.65"/>
+        </g>
+        <!-- Eyes -->
+        <ellipse cx="178" cy="258" rx="10" ry="7" fill="none" stroke="#0c0c0a" stroke-width="1.5"/>
+        <circle cx="178" cy="258" r="3.5" fill="#0c0c0a"/>
+        <ellipse cx="222" cy="255" rx="10" ry="7" fill="none" stroke="#0c0c0a" stroke-width="1.5"/>
+        <circle cx="222" cy="255" r="3.5" fill="#0c0c0a"/>
+        <!-- Nose / lips -->
+        <path d="M197,278 Q200,285 203,278" fill="none" stroke="#0c0c0a" stroke-width="1"/>
+        <path d="M185,298 Q200,292 215,298" fill="none" stroke="#0c0c0a" stroke-width="1.2"/>
+        <path d="M188,298 Q200,308 212,298" fill="none" stroke="#0c0c0a" stroke-width="0.8"/>
+        <!-- Title area -->
+        <text x="200" y="80" text-anchor="middle" font-family="'Space Mono',monospace" font-size="20" fill="#0c0c0a" font-weight="700">EDITORIAL</text>
+        <text x="200" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#0c0c0a" font-style="italic" opacity="0.6">Illustration Series</text>
+        <line x1="140" y1="118" x2="260" y2="118" stroke="#0c0c0a" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+      <div class="portfolio-caption">
+        <h4>Illustration — Serie Botanica</h4>
+        <p>Incisione digitale, foglie di ginkgo</p>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="portfolio-item">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="500" fill="#1a1a18"/>
+        <!-- Ginkgo face in gold tones (dark mono version) -->
+        <path d="M200,400 Q160,360 150,310 Q140,260 155,220 Q170,180 200,170 Q230,160 255,175 Q280,190 285,230 Q290,270 275,310 Q260,355 200,400Z"
+              fill="none" stroke="#f0ede8" stroke-width="1.2"/>
+        <g stroke="#f0ede8" stroke-width="0.4" opacity="0.3">
+          <line x1="155" y1="220" x2="285" y2="220"/><line x1="152" y1="230" x2="287" y2="230"/>
+          <line x1="150" y1="240" x2="289" y2="240"/><line x1="149" y1="250" x2="290" y2="250"/>
+          <line x1="149" y1="260" x2="290" y2="260"/><line x1="150" y1="270" x2="289" y2="270"/>
+          <line x1="153" y1="280" x2="286" y2="280"/><line x1="158" y1="290" x2="281" y2="290"/>
+          <line x1="165" y1="300" x2="274" y2="300"/><line x1="175" y1="310" x2="264" y2="310"/>
+          <line x1="188" y1="320" x2="251" y2="320"/>
+        </g>
+        <!-- Ginkgo leaves golden tones on dark -->
+        <g fill="#f0ede8" opacity="0.6">
+          <path d="M85,190 Q62,170 50,148 Q60,168 78,177Z"/>
+          <path d="M80,218 Q55,202 42,182 Q56,200 74,210Z"/>
+          <path d="M78,248 Q52,238 38,222 Q54,238 72,246Z"/>
+          <path d="M82,276 Q56,269 44,255 Q60,270 76,276Z"/>
+          <path d="M90,305 Q65,300 53,288 Q68,301 86,306Z"/>
+          <path d="M318,185 Q342,165 355,143 Q345,163 327,173Z"/>
+          <path d="M322,214 Q348,200 362,180 Q349,198 330,207Z"/>
+          <path d="M320,244 Q348,234 363,218 Q349,234 327,242Z"/>
+          <path d="M315,274 Q343,266 356,252 Q342,266 320,272Z"/>
+          <path d="M308,303 Q337,298 349,285 Q334,298 313,302Z"/>
+        </g>
+        <!-- Eyes intense -->
+        <ellipse cx="178" cy="258" rx="12" ry="8" fill="none" stroke="#f0ede8" stroke-width="1.5"/>
+        <circle cx="178" cy="258" r="4" fill="#f0ede8"/>
+        <ellipse cx="222" cy="255" rx="12" ry="8" fill="none" stroke="#f0ede8" stroke-width="1.5"/>
+        <circle cx="222" cy="255" r="4" fill="#f0ede8"/>
+        <path d="M185,298 Q200,292 215,298" fill="none" stroke="#f0ede8" stroke-width="1.2"/>
+        <path d="M188,298 Q200,308 212,298" fill="none" stroke="#f0ede8" stroke-width="0.8"/>
+        <!-- Scattered leaves -->
+        <g fill="#f0ede8" opacity="0.35">
+          <path d="M30,120 Q18,108 12,95 Q18,108 28,113Z"/>
+          <path d="M350,80 Q362,67 370,54 Q362,67 353,73Z"/>
+          <path d="M120,80 Q108,65 102,50 Q110,65 118,72Z"/>
+          <path d="M290,420 Q302,407 310,394 Q302,407 294,414Z"/>
+        </g>
+        <text x="200" y="450" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#f0ede8" opacity="0.5" font-style="italic">Taleia · 2024</text>
+      </svg>
+      <div class="portfolio-caption">
+        <h4>Wine Label — Taleia Bianco</h4>
+        <p>Linework su fondo scuro, illustrazione editoriale</p>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="portfolio-item">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="500" fill="#f0ede8"/>
+        <!-- Tree branch label concept -->
+        <!-- Background rays -->
+        <g stroke="#0c0c0a" stroke-width="0.4" opacity="0.06">
+          <line x1="200" y1="250" x2="0" y2="0"/><line x1="200" y1="250" x2="50" y2="0"/>
+          <line x1="200" y1="250" x2="100" y2="0"/><line x1="200" y1="250" x2="150" y2="0"/>
+          <line x1="200" y1="250" x2="200" y2="0"/><line x1="200" y1="250" x2="250" y2="0"/>
+          <line x1="200" y1="250" x2="300" y2="0"/><line x1="200" y1="250" x2="350" y2="0"/>
+          <line x1="200" y1="250" x2="400" y2="0"/><line x1="200" y1="250" x2="400" y2="100"/>
+          <line x1="200" y1="250" x2="400" y2="200"/><line x1="200" y1="250" x2="400" y2="300"/>
+          <line x1="200" y1="250" x2="400" y2="400"/><line x1="200" y1="250" x2="0" y2="100"/>
+          <line x1="200" y1="250" x2="0" y2="200"/><line x1="200" y1="250" x2="0" y2="300"/>
+          <line x1="200" y1="250" x2="0" y2="400"/>
+        </g>
+        <!-- Old vine trunk -->
+        <path d="M200,420 Q195,380 190,340 Q185,300 180,265 Q178,245 185,220 Q192,195 200,185 Q208,195 215,220 Q222,245 220,265 Q215,300 210,340 Q205,380 200,420Z"
+              fill="none" stroke="#0c0c0a" stroke-width="2"/>
+        <!-- Crosshatch on trunk -->
+        <g stroke="#0c0c0a" stroke-width="0.5" opacity="0.45">
+          <line x1="183" y1="270" x2="217" y2="270"/><line x1="182" y1="280" x2="218" y2="280"/>
+          <line x1="182" y1="290" x2="218" y2="290"/><line x1="183" y1="300" x2="217" y2="300"/>
+          <line x1="184" y1="310" x2="216" y2="310"/><line x1="186" y1="320" x2="214" y2="320"/>
+          <line x1="188" y1="330" x2="212" y2="330"/><line x1="190" y1="340" x2="210" y2="340"/>
+          <line x1="192" y1="350" x2="208" y2="350"/><line x1="193" y1="360" x2="207" y2="360"/>
+        </g>
+        <!-- Branch glow / color accent (orange in original - dark stroke in mono) -->
+        <path d="M200,220 Q195,200 185,185 Q178,170 170,155 Q175,162 185,165 Q195,185 200,200Z"
+              fill="#0c0c0a" opacity="0.6"/>
+        <path d="M200,220 Q205,198 215,182 Q225,168 232,152 Q226,160 216,164 Q205,183 200,200Z"
+              fill="#0c0c0a" opacity="0.5"/>
+        <!-- Roots at base -->
+        <path d="M200,420 Q180,430 165,445 Q180,432 195,428Z" fill="none" stroke="#0c0c0a" stroke-width="1.2"/>
+        <path d="M200,420 Q220,430 235,445 Q220,432 205,428Z" fill="none" stroke="#0c0c0a" stroke-width="1.2"/>
+        <path d="M200,420 Q175,440 155,460 Q175,442 198,432Z" fill="none" stroke="#0c0c0a" stroke-width="0.8"/>
+        <path d="M200,420 Q225,440 245,460 Q225,442 202,432Z" fill="none" stroke="#0c0c0a" stroke-width="0.8"/>
+        <!-- Text -->
+        <text x="200" y="85" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#0c0c0a" font-style="italic" opacity="0.7">Primitivo di</text>
+        <text x="200" y="115" text-anchor="middle" font-family="'Space Mono',monospace" font-size="22" fill="#0c0c0a" font-weight="700">MANDURIA</text>
+        <text x="200" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#0c0c0a" font-style="italic">Sessantanni</text>
+        <line x1="100" y1="130" x2="300" y2="130" stroke="#0c0c0a" stroke-width="0.6" opacity="0.3"/>
+        <text x="200" y="468" text-anchor="middle" font-family="'Space Mono',monospace" font-size="11" fill="#0c0c0a" opacity="0.35" letter-spacing="3">2020</text>
+      </svg>
+      <div class="portfolio-caption">
+        <h4>Wine Label — Sessantanni</h4>
+        <p>Vite centenaria, illustrazione botanica</p>
+      </div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="portfolio-item">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <rect width="400" height="500" fill="#0c0c0a"/>
+        <!-- Night city scene -->
+        <rect x="0" y="0" width="400" height="500" fill="#0c0c0a"/>
+        <!-- Sky gradient via rects -->
+        <rect x="0" y="0" width="400" height="300" fill="#141420" opacity="0.8"/>
+        <!-- Moon -->
+        <circle cx="200" cy="160" r="55" fill="#2a2a22" stroke="#f0ede8" stroke-width="0.5" opacity="0.6"/>
+        <circle cx="200" cy="160" r="52" fill="none" stroke="#f0ede8" stroke-width="0.3" opacity="0.3"/>
+        <!-- Moon hatching -->
+        <g stroke="#f0ede8" stroke-width="0.4" opacity="0.15">
+          <line x1="152" y1="125" x2="248" y2="125"/><line x1="148" y1="133" x2="252" y2="133"/>
+          <line x1="146" y1="141" x2="254" y2="141"/><line x1="145" y1="149" x2="255" y2="149"/>
+          <line x1="145" y1="157" x2="255" y2="157"/><line x1="146" y1="165" x2="254" y2="165"/>
+          <line x1="148" y1="173" x2="252" y2="173"/><line x1="152" y1="181" x2="248" y2="181"/>
+          <line x1="157" y1="189" x2="243" y2="189"/>
+        </g>
+        <!-- Pole -->
+        <line x1="110" y1="60" x2="110" y2="380" stroke="#f0ede8" stroke-width="2.5"/>
+        <line x1="88" y1="110" x2="132" y2="110" stroke="#f0ede8" stroke-width="2"/>
+        <line x1="93" y1="125" x2="127" y2="125" stroke="#f0ede8" stroke-width="1.5"/>
+        <!-- Transformer boxes -->
+        <rect x="92" y="148" width="22" height="28" fill="#f0ede8" opacity="0.15" stroke="#f0ede8" stroke-width="0.8"/>
+        <rect x="116" y="148" width="22" height="28" fill="#f0ede8" opacity="0.1" stroke="#f0ede8" stroke-width="0.8"/>
+        <!-- Wires -->
+        <path d="M110,110 Q200,122 320,115" fill="none" stroke="#f0ede8" stroke-width="0.7" opacity="0.5"/>
+        <path d="M110,118 Q200,132 320,124" fill="none" stroke="#f0ede8" stroke-width="0.5" opacity="0.4"/>
+        <path d="M110,125 Q200,140 320,133" fill="none" stroke="#f0ede8" stroke-width="0.4" opacity="0.3"/>
+        <!-- House silhouette -->
+        <polygon points="240,380 240,300 280,270 320,300 320,380" fill="#0c0c0a"/>
+        <polygon points="230,310 330,310 320,300 280,270 240,300" fill="#1a1a18"/>
+        <!-- Lit windows -->
+        <rect x="252" y="330" width="14" height="18" fill="#f0ede8" opacity="0.7"/>
+        <rect x="270" y="330" width="14" height="18" fill="#f0ede8" opacity="0.7"/>
+        <rect x="260" y="338" width="2" height="18" fill="#0c0c0a"/>
+        <rect x="252" y="338" width="34" height="1.5" fill="#0c0c0a"/>
+        <rect x="295" y="330" width="14" height="18" fill="#f0ede8" opacity="0.6"/>
+        <!-- Stars -->
+        <text x="300" y="80" font-family="serif" font-size="10" fill="#f0ede8" opacity="0.5">✦</text>
+        <text x="360" y="55" font-family="serif" font-size="7" fill="#f0ede8" opacity="0.35">✦</text>
+        <text x="340" y="100" font-family="serif" font-size="5" fill="#f0ede8" opacity="0.25">✦</text>
+        <!-- Text -->
+        <text x="200" y="440" text-anchor="middle" font-family="'Space Mono',monospace" font-size="18" fill="#f0ede8" font-weight="700" opacity="0.9">MONTRACHET</text>
+        <text x="200" y="465" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#f0ede8" font-style="italic" opacity="0.5">Chardonnay · 2023</text>
+      </svg>
+      <div class="portfolio-caption">
+        <h4>Wine Label — Notturno</h4>
+        <p>Scene urbane notturne, stile illustrazione piatta</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy" class="block-dark reveal">
+  <div class="philosophy-inner">
+    <div style="display:flex;align-items:center;justify-content:center">
+      <svg viewBox="0 0 120 400" xmlns="http://www.w3.org/2000/svg" style="width:60px">
+        <text x="60" y="380" font-family="'Space Mono',monospace" font-size="11" fill="#f0ede8" opacity="0.3" font-weight="700" text-anchor="middle" transform="rotate(-90,60,200)" letter-spacing="3">DUARO STUDIO — FILOSOFIA</text>
+      </svg>
+    </div>
+    <blockquote>
+      "Le grandi agenzie offrono un abito di lusso preconfezionato. Noi offriamo un ritratto d'autore del vino — dove ogni segno grafico racconta la verità del terroir, non la superficie del materiale."
+      <footer>— DUARO Studio, manifesto visivo</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="block-dark reveal">
+  <div class="contact-text">
+    <h2>
+      Lavoriamo<br>
+      <em>insieme?</em>
+    </h2>
+    <p style="font-size:1rem;opacity:0.55;font-style:italic;max-width:340px;line-height:1.7;margin-top:1rem">
+      Ogni progetto inizia da una conversazione. Raccontaci la tua cantina, il tuo brand, la tua storia — il resto lo facciamo noi.
+    </p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:hello@duarostudio.it" class="contact-link">
+      <span class="label">Email</span>
+      hello@duarostudio.it
+    </a>
+    <a href="https://instagram.com/duarostudio" target="_blank" class="contact-link">
+      <span class="label">Instagram</span>
+      @duarostudio
+    </a>
+    <a href="https://behance.net/duarostudio" target="_blank" class="contact-link">
+      <span class="label">Behance</span>
+      behance.net/duarostudio
+    </a>
+    <a href="tel:+39000000000" class="contact-link">
+      <span class="label">Tel</span>
+      +39 000 000 0000
+    </a>
+    <a href="#" class="contact-link">
+      <span class="label">Sede</span>
+      Roma, Italia
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="block-dark">
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiq9/fWen25uL67gtYQcGSaQIo/EkCo9M1TTdTjMum6haXqDq1vMsgH4qTQBcooyPWigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKw/H/iaw8G+C9X8Ualk2umWr3DqDguQPlQe7HCj3NblfN3/AAUJ8Qf2Z8GrPRVZw2sapFHIqnG6KIGRv/HhHQB8VfFLx94s+JHiK68ReIry4nRpT5MAZjb2inpHGvRQBx6nqck1ytje3ljcC4sbqe1mXpJDIUYfiCDX3T8NfC/gaP8AY58R3Wk+H/Feo6DqYl1GayvbqFbuYwlAzRvGuFUGEkcEnafUVzP7O3ww8F618HviHe3MvhWa01W0M1g8twl/d6GnlSlftDBFKOpwx24zsNAHzxonxw+LejwpDY/EDXvLT7qz3JnA/wC/m6ux8N/tW/GbSrhHu9es9ZhUgmG+sYsMPTdGEb9awvCmiw+HfjDpGgeENS8E+P5NVEdrE+o6fJJZJJI+MOsgBDLgHcueDj1FfVmsaFHpnwih1GNPgdoizma01lrLUbwafEumrtZw0G5kLLMPlyD3DUAegfs8fGrQPi9oEktrGNO1uzA+36c0m4oD0kQ8boz0zjIPB7E+qV4Z4rGoeFfiFqGr+Cx4AttO0PSI7/V9NTSvL1FrbLNLsmRQBuWM7QSRuUZFe16Ze2upadbahZTJPa3MSzQyocq6MAVYexBBoAsUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFB5GKACiiigAr40/wCCkd08+oeBNHWSKNG+1ys0jbVBJhQEnsBzzX2XXwt/wUjYnx/4XTcMDSpCB6ZmP+H6UAek+GPi1b6Z8DfHE/gc2lxpPgaOx03SZJYcreABFkkdTyRIxfHQ4weCa5f9kPSdVPw8+MHm+Gb3SxqVuXsrM2sihg0NziOLcMvjIXuenrT/AAj+zFY6R8LBf+LfirqOkaRdxQalqcFmqQ2yMq5Qs7E7tu/gkDnnHSu88J+A9O8Y6fdDwX+0n4+1U2m1ZpINZScRFgdu4BQecHvzg0AfEfh/SfG3gzx9oeoSeFNcg1Wyu4r22tJ7GWOSbynVuAVyRkYJAPWvsLU7iHxJ8AdV1G4+A/ia9mvfFcl9N4duLq5SaSaQeY10rIgcR5YjaFxmvnnxHN8X9C/aFvPBOjfEDxDq3iEXQ0q3vWvZN0kcm1wDuZti8hmHQbSe1e0eJP2ev2hJ5bY2fxsu9SEg/wBJNzql5AIj/sgFtw6+n0oA3f2idV8ZwW2ujwd8INauuvibw1bW97rcUkrNBEQ5eBodog8tGXKx53LuHPIBXsv2KPEEvif9nfRI7iRpLjS5Z9NLlvmwhDoc/wC68Za/OzxzN8X9C/aFvPBOjfEDxDq3iEXQ0q3vWvZN0kcm1wDuZti8hmHQbSe1foh+zpB/wq/4W+DvC/jjxppN/q0Fj9ns7dru3t7u9YSN87RoxySWwBnAxQB6bpul6dpNsLXS9PtbGAHIit4ViX8lAFW6KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigABzRRRQAV4V4u+N2q6R8cNP8F2nhS21DQpri2s57tLkm4W5kTOFTJB2FlBAHTPNe618beP/AI2zT/tNx+FPBulWetQeHr6FJbyCVpJJpomYkbAgOFfCkknO04oA+yYoI4BIIkVfNcyPjuxABP5ACpaKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAH//Z" alt="DUARO Studio">
+  <p>© 2026 DUARO Studio — Roma, Italia</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = window.scrollY > 50 ? '#0c0c0a' : '#0c0c0a';
+    nav.style.opacity = window.scrollY > 20 ? '0.97' : '1';
+  });
+
+  // Smooth cursor trail (subtle)
+  document.addEventListener('mousemove', (e) => {
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+      width:3px;height:3px;background:#0c0c0a;border-radius:50%;
+      pointer-events:none;z-index:9999;opacity:0.3;
+      transition:opacity 0.5s;transform:translate(-50%,-50%);
+    `;
+    document.body.appendChild(dot);
+    setTimeout(() => { dot.style.opacity = '0'; setTimeout(() => dot.remove(), 500); }, 80);
+  });
+</script>
+
+</body>
+</html>
